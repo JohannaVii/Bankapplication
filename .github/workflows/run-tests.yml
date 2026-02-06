@@ -15,8 +15,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: setup-node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
       - name: install-playwright
-        run: mvn playwright:install
+        run: npx playwright install
 
       - name: start-server
         run: mvn spring-boot:run &
