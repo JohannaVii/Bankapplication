@@ -1,7 +1,8 @@
 package se.iths.johanna.bankapplikation.exception;
 
-public class MaxWithdrawlExceededException extends RuntimeException {
-    public MaxWithdrawlExceededException(String message) {
+public class MaxWithdrawalExceededException extends RuntimeException {
+    // Constructor
+    public MaxWithdrawalExceededException(String message) {
         super(message);
     }
 }

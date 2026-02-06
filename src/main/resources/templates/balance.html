@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <title>Balance</title>
 </head>
 <body>
-$END$
+<h1><b>Account balance</b></h1>
+<h3>Your current balance</h3>
+<br>
+<p th:text="${balance} + ' SEK'">0 SEK</p>
+
 </body>
 </html>
