@@ -1,0 +1,28 @@
+name: run-tests
+
+on: [ push ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout-code
+        uses: actions/checkout@v3
+
+      - name: setup-java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: install-playwright
+        run: mvn playwright:install
+
+      - name: start-server
+        run: mvn spring-boot:run &
+
+      - name: wait-for-server
+        run: sleep 15
+
+      - name: run-tests
+        run: mvn -B test
